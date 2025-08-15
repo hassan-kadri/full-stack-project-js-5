@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول دراسي ديناميكي</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+        h2 {
+            margin-top: 20px;
+            color: #333;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 85%;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        table, th, td {
+            border: 1px solid #888;
+        }
+        th, td {
+            padding: 10px;
+            font-size: 16px;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        input, select, button {
+            padding: 8px;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📚 جدولك الدراسي</h2>
+
+<!-- إدخال البيانات -->
+<select id="daySelect">
+    <option value="">اختر اليوم</option>
+    <option>الأحد</option>
+    <option>الإثنين</option>
+    <option>الثلاثاء</option>
+    <option>الأربعاء</option>
+    <option>الخميس</option>
+</select>
+
+<input type="text" id="subjectInput" placeholder="اسم المادة">
+<input type="time" id="startTimeInput">
+<input type="time" id="endTimeInput">
+<button onclick="addRow()">إضافة</button>
+
+<!-- الجدول -->
+<table>
+    <thead>
+        <tr>
+            <th>اليوم</th>
+            <th>من</th>
+            <th>إلى</th>
+            <th>المادة</th>
+            <th>حذف</th>
+        </tr>
+    </thead>
+    <tbody id="scheduleTable"></tbody>
+</table>
+
+<script>
+    function addRow() {
+        let day = document.getElementById("daySelect").value;
+        let subject = document.getElementById("subjectInput").value.trim();
+        let startTime = document.getElementById("startTimeInput").value;
+        let endTime = document.getElementById("endTimeInput").value;
+
+        if (day === "" || subject === "" || startTime === "" || endTime === "") {
+            alert("من فضلك أدخل جميع البيانات");
+            return;
+        }
+
+        let table = document.getElementById("scheduleTable");
+        let row = table.insertRow();
+
+        let cellDay = row.insertCell(0);
+        let cellStart = row.insertCell(1);
+        let cellEnd = row.insertCell(2);
+        let cellSubject = row.insertCell(3);
+        let cellDelete = row.insertCell(4);
+
+        cellDay.textContent = day;
+        cellStart.textContent = startTime;
+        cellEnd.textContent = endTime;
+        cellSubject.textContent = subject;
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "حذف";
+        deleteBtn.style.backgroundColor = "red";
+        deleteBtn.onclick = function() {
+            row.remove();
+        };
+
+        cellDelete.appendChild(deleteBtn);
+
+        // مسح البيانات بعد الإضافة
+        document.getElementById("daySelect").value = "";
+        document.getElementById("subjectInput").value = "";
+        document.getElementById("startTimeInput").value = "";
+        document.getElementById("endTimeInput").value = "";
+    }
+</script>
+
+</body>
+</html>
